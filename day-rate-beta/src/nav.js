@@ -19,5 +19,8 @@ export function show(name){
  if(name==='ach')renderAch();
  if(name==='data')renderData();
  updBanner();
+ /* move focus to the new screen's heading (or the rating slider) so keyboard and screen reader users start in the right place */
+ const f={rate:'#num',today:'#vtoday .q',res:'#rdate',hist:'#vhist h1',tr:'#vtr h1',ins:'#vins h1',ach:'#vach h1',data:'#vdata h1'}[name],el=f&&$(f);
+ if(el){if(!el.hasAttribute('tabindex'))el.tabIndex=-1;try{el.focus({preventScroll:true})}catch(e){}}
 }
 

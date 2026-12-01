@@ -2,8 +2,10 @@ import {$,parse} from './util.js';
 import {openStore,requestPersistence} from './storage.js';
 import {migrate} from './migrate.js';
 import {createErrorLog} from './errorlog.js';
+import {cleanSettings,colAt,pickText} from './appearance.js';
+import {loc,num1} from './i18n.js';
 
-export const VERSION='1.24';
+export const VERSION='1.30';
 export const KEY='dayrate:v1';
 const safeLS=(()=>{try{return localStorage}catch(e){return {getItem:()=>null,setItem(){},removeItem(){}}}})();
 export const errorLog=createErrorLog({storage:safeLS});
@@ -28,13 +30,18 @@ export const comp=(e,d)=>{const lo=STATS[d][0],b=STATS[d][1]-lo;return b>0?Math.
 export const H=e=>comp(e,'m')+comp(e,'p')+comp(e,'c');
 recalc();
 /*END*/
-export const fmt=h=>(Math.floor((h+5)/10)/10).toFixed(1);
+export const fmt=h=>num1(Math.floor((h+5)/10)/10);
 export const tOf=h=>h/1500;
 export const STOPS=[[0,[46,42,110]],[.35,[31,122,140]],[.7,[232,162,58]],[1,[245,200,76]]];
-export function col(t){t=Math.max(0,Math.min(1,t));for(let i=1;i<4;i++){if(t<=STOPS[i][0]){const[a,A]=STOPS[i-1],[b,B]=STOPS[i],f=(t-a)/(b-a);return A.map((v,j)=>Math.round(v+(B[j]-v)*f))}}return STOPS[3][1]}
-export function textOn(c){return (.2126*c[0]+.7152*c[1]+.0722*c[2])/255>.55?'#1d1a33':'#ffffff'}
+export function col(t){return colAt(STOPS,t)}
+/* the accent colour: swap the score ramp in place (Data > Settings) */
+export function setAccent(stops){STOPS.length=0;stops.forEach(s=>STOPS.push([s[0],s[1].slice()]))}
+/* first day of the week as days after Monday: 0 Monday, 6 Sunday, 5 Saturday */
+export const wkStart=()=>cleanSettings(META).weekStart;
+/* black or white, whichever has the higher contrast ratio on this colour (always at least 4.5) */
+export function textOn(c){return pickText(c)}
 export function paint(el,t){const c=col(t);el.style.background='rgb('+c+')';el.style.color=textOn(c)}
-export const label=s=>parse(s).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+export const label=s=>parse(s).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 export const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* haptics: unverified on iOS Safari; falls back silently */

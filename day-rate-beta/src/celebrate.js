@@ -1,7 +1,8 @@
 import {$} from './util.js';
+import {t as _} from './i18n.js';
 import {H,META,buzz,reduce} from './state.js';
 import {C,raf} from './rate.js';
-import {dfmt,pip} from './ach-ui.js';
+import {dfmt,pip,shareAch} from './ach-ui.js';
 
 /* celebration: centre popup + fireworks + synthesized sound (no audio files) */
 export let AC=null,NZ=null,MG=null;
@@ -92,6 +93,7 @@ export function fwLoop(now){
  FW.raf=requestAnimationFrame(fwLoop);
 }
 
+export let celCur=null;
 export let celQ=[],celTotal=0,celIdx=0,celOpen=false,celAt=0,celBack=null;
 export function celebrate(list){
  if(!list||!list.length)return;
@@ -100,12 +102,12 @@ export function celebrate(list){
 }
 export function celNext(first){
  const it=celQ.shift();if(!it){celClose();return}
- celIdx++;
+ celIdx++;celCur=it;
  const o=$('#cele');
- $('#celK').textContent='Achievement unlocked'+(celTotal>1?' \u00b7 '+celIdx+' of '+celTotal:'');
+ $('#celK').textContent=celTotal>1?_('cele.kn',{i:celIdx,n:celTotal}):_('cele.k');
  $('#celT').textContent=it.title;$('#celD').textContent=it.desc;
- $('#celM').textContent=(it.levels>1?'Level '+it.level+' of '+it.levels+' \u00b7 ':'')+'Earned '+dfmt(it.date);
- $('#celOk').textContent=celQ.length?'Next':'Nice!';
+ $('#celM').textContent=(it.levels>1?_('cele.level',{l:it.level,n:it.levels}):'')+_('cele.earned',{d:dfmt(it.date)});
+ $('#celOk').textContent=celQ.length?_('cele.next'):_('ui.celOk');
  const pw=Math.min(3,it.level||1);
  if(first){celBack=document.activeElement;o.hidden=false;void o.offsetWidth;o.classList.add('on');celOpen=true}
  else{const c=$('.celCard');c.style.animation='none';void c.offsetWidth;c.style.animation=''}
@@ -119,10 +121,11 @@ export function celClose(){
  pip();
 }
 $('#celOk').onclick=()=>celNext(false);
+$('#celShare').onclick=()=>{if(celCur)shareAch(celCur)};
 $('#cele').addEventListener('pointerdown',e=>{if(e.target.id==='cele'&&Date.now()-celAt>700)celNext(false)});
 document.addEventListener('keydown',e=>{
  if(!celOpen)return;
  if(e.key==='Escape')celClose();
- else if(e.key==='Tab'){e.preventDefault();$('#celOk').focus()}
+ else if(e.key==='Tab'){e.preventDefault();const f=[$('#celShare'),$('#celOk')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+2)%2].focus()}
 });
 

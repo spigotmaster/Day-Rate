@@ -1,4 +1,5 @@
-import {$,today} from './util.js';
+import {$,rolloverHour} from './util.js';
+import {t as _} from './i18n.js';
 import {META,errorLog,saveMeta,status} from './state.js';
 import {PUSH} from './config.js';
 
@@ -51,15 +52,15 @@ export async function enable(){
  try{
   const res=await Notification.requestPermission();            // first await, so it still counts as the tap
   await syncPerm();
-  if(res!=='granted'&&perm!=='granted')return say(res==='denied'||perm==='denied'?'denied':'Notifications were not allowed, so nothing was turned on.',6000);
+  if(res!=='granted'&&perm!=='granted')return say(res==='denied'||perm==='denied'?'denied':_('ntf.not_allowed'),6000);
   const reg=await registration();
   let sub=await reg.pushManager.getSubscription();
   /* a subscription made with a different key (config.js changed) can never receive our pushes: replace it */
   if(sub&&!sameKey(sub)){try{await sub.unsubscribe()}catch(e){}sub=null}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes()});
-  await post('/subscribe',{endpoint:sub.endpoint,time:timeVal(),tz:tz(),weekly:weeklyOn()});
+  await post('/subscribe',{endpoint:sub.endpoint,time:timeVal(),tz:tz(),weekly:weeklyOn(),rollover:rolloverHour()});
   META.notify={on:true,since:Date.now(),weekly:weeklyOn()};saveMeta();say('',0);
- }catch(e){errorLog.add('notify',e,'enable');say('Could not turn reminders on. Check your connection and try again.',8000)}
+ }catch(e){errorLog.add('notify',e,'enable');say(_('ntf.err_on'),8000)}
 }
 export async function disable(){
  try{
@@ -74,17 +75,17 @@ export async function setWeekly(on){
  META.notify.weekly=!!on;saveMeta();
  try{
   const sub=await (await registration()).pushManager.getSubscription();
-  if(sub)await post('/subscribe',{endpoint:sub.endpoint,time:timeVal(),tz:tz(),weekly:!!on});
-  say(on?'Sunday weekly grade is on.':'Sunday weekly grade is off.',3000);
- }catch(e){errorLog.add('notify',e,'weekly');say('Could not update that setting. It will sync next time the app opens.',6000)}
+  if(sub)await post('/subscribe',{endpoint:sub.endpoint,time:timeVal(),tz:tz(),weekly:!!on,rollover:rolloverHour()});
+  say(_(on?'ntf.weekly_on':'ntf.weekly_off'),3000);
+ }catch(e){errorLog.add('notify',e,'weekly');say(_('ntf.err_weekly'),6000)}
 }
-export async function timeChanged(){
+export async function timeChanged(quiet){
  if(!(META.notify&&META.notify.on)||status.demo)return;
  try{
   const sub=await (await registration()).pushManager.getSubscription();
   if(!sub)return renderNotify();
-  await post('/subscribe',{endpoint:sub.endpoint,time:timeVal(),tz:tz(),weekly:weeklyOn()});say('Reminder time updated.',3000);
- }catch(e){errorLog.add('notify',e,'time');say('Could not update the reminder time. It will sync next time the app opens.',6000)}
+  await post('/subscribe',{endpoint:sub.endpoint,time:timeVal(),tz:tz(),weekly:weeklyOn(),rollover:rolloverHour()});if(!quiet)say(_('ntf.time_updated'),3000);
+ }catch(e){errorLog.add('notify',e,'time');say(_('ntf.err_time'),6000)}
 }
 /* Tell the server today is already rated so no reminder goes out. Fire and forget; the reminder just arrives if this fails. */
 export async function skipToday(date){
@@ -103,7 +104,7 @@ export async function refresh(){
   if(sub&&!sameKey(sub)){META.notify={on:true,lost:true,weekly:weeklyOn()};saveMeta();return renderNotify()}
   if(!sub||perm!=='granted'){META.notify={on:true,lost:true,weekly:weeklyOn()};saveMeta();return renderNotify()}
   if(META.notify.lost){META.notify={on:true,since:META.notify.since,weekly:weeklyOn()};saveMeta()}
-  await post('/subscribe',{endpoint:sub.endpoint,time:META.remind||'20:00',tz:tz(),weekly:weeklyOn()});
+  await post('/subscribe',{endpoint:sub.endpoint,time:META.remind||'20:00',tz:tz(),weekly:weeklyOn(),rollover:rolloverHour()});
  }catch(e){errorLog.add('notify',e,'refresh')}
 }
 export async function testNow(){
@@ -112,31 +113,29 @@ export async function testNow(){
   await syncPerm();
   if(perm!=='granted'&&(await Notification.requestPermission())!=='granted'&&(await syncPerm())!=='granted')return say('denied');
   const reg=await registration();
-  await reg.showNotification('Day Rate',{body:'This is what your reminder looks like. How was today?',tag:'dayrate-test',icon:'icon-192.png',badge:'icon-192.png',data:{url:'./#rate'}});
-  say('Test sent. If you did not see it, check your phone\u2019s notification settings for Day Rate.',7000);
- }catch(e){errorLog.add('notify',e,'test');say('Could not show a test notification.',6000)}
+  await reg.showNotification('Day Rate',{body:_('ntf.test_body'),tag:'dayrate-test',icon:'icon-192.png',badge:'icon-192.png',data:{url:'./#rate'}});
+  say(_('ntf.test_sent'),7000);
+ }catch(e){errorLog.add('notify',e,'test');say(_('ntf.err_test'),6000)}
 }
 
-const FINE_ON='The reminder server only learns your reminder time, your time zone, which days you have rated and whether the Sunday weekly grade is on. It never receives ratings, grades or notes.';
-const FINE_OFF='Turning this on sends your reminder time, time zone, which days you have rated and your weekly grade choice to the small reminder server. Never your ratings, grades or notes.';
 export function renderNotify(){
  const st=$('#nStatus');if(!st)return;
  const sp=support(),on=!!(META.notify&&META.notify.on),btn=$('#nOn'),test=$('#nTest'),fine=$('#nFine'),dm=status.demo;
  let text='',showBtn=sp.ok;
- if(sp.why==='unconfigured')text='Notifications are not set up for this copy of Day Rate. They need a small free reminder server (see server/README.md). The calendar reminder below works on any phone.';
- else if(sp.why==='ios-install')text='On iPhone, notifications work only from the Home Screen app (iOS 16.4 or later). Add Day Rate to your Home Screen, open it from there, then turn this on.';
- else if(sp.why==='unsupported')text='This browser cannot show notifications from a web app. Use the calendar reminder below.';
- else if(msg==='denied'||(perm==='denied'&&!on))text='Notifications are blocked for Day Rate. Allow them in your phone\u2019s settings for this app (or this site), then try again.';
- else if(on&&META.notify.lost)text='Reminders were on, but this phone is no longer set up for them. Turn them on again.';
- else if(on)text='On. You will get a reminder at '+timeVal()+' each day, and none on days you have already rated.';
- else text='Off.';
+ if(sp.why==='unconfigured')text=_('ntf.unconfigured');
+ else if(sp.why==='ios-install')text=_('ntf.ios');
+ else if(sp.why==='unsupported')text=_('ntf.unsupported');
+ else if(msg==='denied'||(perm==='denied'&&!on))text=_('ntf.blocked');
+ else if(on&&META.notify.lost)text=_('ntf.lost');
+ else if(on)text=_('ntf.on',{time:timeVal()});
+ else text=_('ntf.off');
  if(msg&&msg!=='denied')text=msg;
- st.textContent=dm?'Sample data is showing, so reminders are switched off.':text.trim();
+ st.textContent=dm?_('ntf.demo'):text.trim();
  const lost=on&&META.notify.lost;
- btn.hidden=!showBtn;btn.textContent=on&&!lost?'Turn off notifications':'Turn on notifications';btn.disabled=dm;
+ btn.hidden=!showBtn;btn.textContent=on&&!lost?_('ntf.btn_off'):_('ui.nOn');btn.disabled=dm;
  test.hidden=!(sp.ok&&on&&!lost);test.disabled=dm;
  const wk=$('#nWeeklyRow'),wc=$('#nWeekly');if(wk){wk.hidden=!(sp.ok&&on&&!lost);wc.checked=weeklyOn();wc.disabled=dm}
- fine.textContent=sp.ok?(on&&!lost?FINE_ON:FINE_OFF):'';
+ fine.textContent=sp.ok?_(on&&!lost?'ntf.fine_on':'ntf.fine_off'):'';
 }
 $('#nOn').onclick=()=>{const on=!!(META.notify&&META.notify.on&&!META.notify.lost);return on?disable():enable()};
 $('#nTest').onclick=testNow;

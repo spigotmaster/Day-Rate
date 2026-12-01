@@ -1,4 +1,5 @@
 import {$,today} from './util.js';
+import {t as _} from './i18n.js';
 import {E,curView,errorLog,hooks,initStore,requestPersistence,status} from './state.js';
 import {show} from './nav.js';
 import {home,setSel} from './history.js';
@@ -14,16 +15,18 @@ import {maybeOnboard} from './onboarding.js';
 import {refresh as refreshNotify} from './notify.js';
 import {startRate} from './rate.js';
 import {initLock} from './lock-ui.js';
+import './csv-ui.js';
+import {applySettings} from './settings.js';
 
 hooks.renderInsights=renderInsights;
 export let tipT=0;
-export function tip(t){const el=$('#tabtip');el.textContent=t;el.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>el.classList.remove('on'),2400)}
-$('#nt').onclick=()=>{tip('Today');home()};
-$('#nh').onclick=()=>{tip('History');setSel(null);show('hist')};
-$('#ntr').onclick=()=>{tip('Trends');show('tr')};
-$('#ni').onclick=()=>{tip('Insights');show('ins')};
-$('#na').onclick=()=>{tip('Achievements');show('ach')};
-$('#nd').onclick=()=>{tip('Data');show('data')};
+export function tip(txt){const el=$('#tabtip');el.textContent=txt;el.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>el.classList.remove('on'),2400)}
+$('#nt').onclick=()=>{tip(_('a.today'));home()};
+$('#nh').onclick=()=>{tip(_('a.history'));setSel(null);show('hist')};
+$('#ntr').onclick=()=>{tip(_('a.trends'));show('tr')};
+$('#ni').onclick=()=>{tip(_('a.insights'));show('ins')};
+$('#na').onclick=()=>{tip(_('a.achievements'));show('ach')};
+$('#nd').onclick=()=>{tip(_('a.data'));show('data')};
 
 /* offline + updates */
 export let waiting=null,asked=false;
@@ -55,6 +58,6 @@ addEventListener('hashchange',()=>{if(!weekLink())rateLink()});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='rate')openRate();if(e.data==='week')weekLink()});
 errorLog.install(window);
 (async()=>{
- try{await initStore();initLock();try{requestPersistence()}catch(e){}if(status.readOnly)alert('This data was saved by a newer version of Day Rate. Update the app. Editing is switched off so nothing is lost.');home();maybeOnboard();if(!weekLink())rateLink();refreshNotify()}
- catch(e){errorLog.add('boot',e);alert('Day Rate could not load your data, so nothing was changed. Close and reopen the app. If this repeats, use Data > Copy debug info.')}
+ try{await initStore();applySettings();initLock();try{requestPersistence()}catch(e){}if(status.readOnly)alert(_('app.newer'));home();maybeOnboard();if(!weekLink())rateLink();refreshNotify()}
+ catch(e){errorLog.add('boot',e);alert(_('app.loadfail'))}
 })();

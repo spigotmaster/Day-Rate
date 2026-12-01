@@ -1,9 +1,14 @@
 import {E,META,save,saveMeta} from './state.js';
+import {t as _} from './i18n.js';
 
 /* Tags: seven built in, plus up to 12 of your own (META.ctags = [{id, name}]).
    A day stores tag ids. Built-in ids are two letters; your own are 'x' + letters/digits, so renaming a tag never touches your days.
    This is a leaf module (it imports only state) so every screen can use it without import cycles. */
-export const TAGS=[['sl','Slept well'],['ex','Exercise'],['ou','Outdoors'],['so','Social'],['al','Alcohol'],['ld','Heavy workload'],['un','Unwell']];
+/* built-in names follow the chosen language (a getter), while ids never change */
+const built=(id,key)=>{const a=[id];Object.defineProperty(a,1,{get:()=>_(key),enumerable:true});return a};
+export const TAGS=[built('sl','tag.sl'),built('ex','tag.ex'),built('ou','tag.ou'),built('so','tag.so'),built('al','tag.al'),built('ld','tag.ld'),built('un','tag.un')];
+/* English names, so a CSV made in English still matches when the app is in another language */
+export const TAG_ALIASES_EN={'slept well':'sl','exercise':'ex','outdoors':'ou','social':'so','alcohol':'al','heavy workload':'ld','unwell':'un'};
 export const MAX_CUSTOM=12,MAX_LEN=24;
 export const CID=/^x[a-z0-9]{1,12}$/;
 export const customTags=()=>(Array.isArray(META.ctags)?META.ctags:[]).filter(x=>x&&CID.test(x.id)&&typeof x.name==='string'&&x.name.trim());
@@ -22,9 +27,9 @@ const taken=(name,exceptId)=>allTags().some(([id,n])=>id!==exceptId&&n.toLowerCa
 /* each returns {id,name} on success or {err} with words for the person */
 export function addCustomTag(raw){
  const name=clean(raw);
- if(!name)return {err:'Type a name first.'};
- if(taken(name))return {err:'You already have a tag called that.'};
- if(customTags().length>=MAX_CUSTOM)return {err:'You can have up to '+MAX_CUSTOM+' tags of your own. Remove one first.'};
+ if(!name)return {err:_('tag.err_name')};
+ if(taken(name))return {err:_('tag.err_dup')};
+ if(customTags().length>=MAX_CUSTOM)return {err:_('tag.max_first',{n:MAX_CUSTOM})};
  let id='x'+Date.now().toString(36);while(allTags().some(x=>x[0]===id))id+='a';
  id=id.slice(0,13);
  META.ctags=customTags().concat({id,name});saveMeta();
@@ -32,9 +37,9 @@ export function addCustomTag(raw){
 }
 export function renameCustomTag(id,raw){
  const name=clean(raw),list=customTags(),t=list.find(x=>x.id===id);
- if(!t)return {err:'That tag no longer exists.'};
- if(!name)return {err:'A tag needs a name.'};
- if(taken(name,id))return {err:'You already have a tag called that.'};
+ if(!t)return {err:_('tag.err_gone')};
+ if(!name)return {err:_('tag.err_need')};
+ if(taken(name,id))return {err:_('tag.err_dup')};
  t.name=name;META.ctags=list;saveMeta();
  return {id,name};
 }

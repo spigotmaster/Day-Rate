@@ -1,4 +1,5 @@
 import {$,today} from './util.js';
+import {t as _} from './i18n.js';
 import {E,H,META,buzz,paint,reduce,save,saveMeta,status,tOf,tick} from './state.js';
 import {show} from './nav.js';
 import {showResult} from './result.js';
@@ -11,17 +12,17 @@ export {TAGLBL,TAGS,tagList};
 
 /* rating flow */
 export const DIM=[
- {k:'m',q:'How did today feel?',d:'How the day felt overall'},
- {k:'p',q:'How productive was today?',d:'Did you get done what mattered?'},
- {k:'c',q:'How connected did you feel?',d:'How close you felt to people, in person or remote'}
+ {k:'m',q:'rate.q_m',d:'rate.d_m'},
+ {k:'p',q:'rate.q_p',d:'rate.d_p'},
+ {k:'c',q:'rate.q_c',d:'rate.d_c'}
 ];
 export let step=0,vals=[5,5,5],target=null,down=false,startY=0,startV=5,lastY=0,holdT=0,raf=0;
 export const C=289;
 export function startRate(date){target=date;const e=E[date];vals=e?[e.m,e.p,e.c]:[5,5,5];step=0;renderStep();show('rate')}
 export function renderStep(){
  const d=DIM[step];
- $('#q').textContent=d.q;$('#def').textContent=d.d;
- $('#back').textContent=step?'Back':'Cancel';
+ $('#q').textContent=_(d.q);$('#def').textContent=_(d.d);
+ $('#back').textContent=step?_('rate.btn_back'):_('rate.btn_cancel');
  [...$('#dots').children].forEach((x,i)=>x.classList.toggle('on',i<=step));
  $('#ringc').style.strokeDashoffset=C;
  renderNum();
@@ -30,7 +31,7 @@ export function renderNum(){
  const v=vals[step];
  $('#num').textContent=v;
  $('#num').setAttribute('aria-valuenow',v);
- $('#num').setAttribute('aria-valuetext',DIM[step].k==='m'?'Mood '+v:DIM[step].k==='p'?'Productivity '+v:'Connection '+v);
+ $('#num').setAttribute('aria-valuetext',DIM[step].k==='m'?_('rate.vt_m',{v}):DIM[step].k==='p'?_('rate.vt_p',{v}):_('rate.vt_c',{v}));
  paint($('#st'),(v-1)/9);
 }
 export function setVal(v){v=Math.max(1,Math.min(10,v));if(v!==vals[step]){vals[step]=v;tick();renderNum()}}
@@ -61,22 +62,22 @@ $('#num').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowRig
 $('#back').onclick=()=>{if(step>0){step--;renderStep()}else home()};
 export function renderTags(date,box){
  box=box||$('#tags');box.innerHTML='';
- const l=document.createElement('div');l.className='lbl';l.textContent='What shaped '+(date===today()?'today':'this day')+'? (optional)';box.appendChild(l);
+ const l=document.createElement('div');l.className='lbl';l.textContent=date===today()?_('rate.tags_today'):_('rate.tags_day');box.appendChild(l);
  for(const [id,name] of allTags()){
   const b=document.createElement('button'),set=on=>{b.setAttribute('aria-pressed',on);b.textContent=(on?'\u2713 ':'')+name};
   b.type='button';set((E[date].tags||[]).includes(id));
   b.onclick=()=>{const cur=E[date].tags||[],nx=tagList(cur.includes(id)?cur.filter(x=>x!==id):cur.concat(id));if(nx.length)E[date].tags=nx;else delete E[date].tags;save();set(nx.includes(id));buzz(1)};
   box.appendChild(b);
  }
- const add=document.createElement('button');add.type='button';add.textContent='+ Your own';add.setAttribute('aria-label','Add a tag of your own');
+ const add=document.createElement('button');add.type='button';add.textContent=_('rate.own_btn');add.setAttribute('aria-label',_('rate.own_aria'));
  add.onclick=()=>ownTag(date,box,add);box.appendChild(add);
 }
 /* inline "add your own tag": a small field in place of the button. Adds the tag and switches it on for this day. */
 function ownTag(date,box,btn){
  const row=document.createElement('form'),inp=document.createElement('input'),go=document.createElement('button'),no=document.createElement('button'),msg=document.createElement('div');
- row.className='ownrow';inp.type='text';inp.maxLength=MAX_LEN;inp.placeholder='Name your tag';inp.setAttribute('aria-label','Name for your new tag');inp.autocomplete='off';
- go.type='submit';go.textContent='Add';no.type='button';no.textContent='Cancel';msg.className='ownmsg';msg.setAttribute('role','status');
- if(customTags().length>=MAX_CUSTOM){msg.textContent='You can have up to '+MAX_CUSTOM+' tags of your own. Remove one in Data > Your tags.';row.replaceChildren(msg,no)}
+ row.className='ownrow';inp.type='text';inp.maxLength=MAX_LEN;inp.placeholder=_('rate.own_ph');inp.setAttribute('aria-label',_('rate.own_name_aria'));inp.autocomplete='off';
+ go.type='submit';go.textContent=_('rate.own_add');no.type='button';no.textContent=_('rate.own_cancel');msg.className='ownmsg';msg.setAttribute('role','status');
+ if(customTags().length>=MAX_CUSTOM){msg.textContent=_('tag.max_data',{n:MAX_CUSTOM});row.replaceChildren(msg,no)}
  else row.append(inp,go,no,msg);
  no.onclick=()=>{row.replaceWith(btn);btn.focus()};
  row.onsubmit=ev=>{

@@ -1,12 +1,12 @@
-/* Pure calendar maths for History > Month and "on this day". No DOM, no storage. Weeks start on Monday. */
+/* Pure calendar maths for History > Month and "on this day". No DOM, no storage. Weeks start on Monday unless ws (days after Monday: 6 Sunday, 5 Saturday) says otherwise. */
 const pad = (n) => String(n).padStart(2, '0');
 const OK = /^\d{4}-\d{2}-\d{2}$/;
 
 /* anchor 'YYYY-MM' -> { y, m, days, lead, weeks, cells }. cells has `lead` nulls first, then one object per day
    { k, day, future, today }, then nulls to fill the last week. */
-export function monthGrid(anchor, today) {
+export function monthGrid(anchor, today, ws = 0) {
   const [y, m] = anchor.split('-').map(Number);
-  const days = new Date(Date.UTC(y, m, 0)).getUTCDate(), lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate(), lead = ((((new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7) - ws) % 7 + 7) % 7;
   const cells = Array(lead).fill(null);
   for (let d = 1; d <= days; d++) { const k = y + '-' + pad(m) + '-' + pad(d); cells.push({ k, day: d, future: k > today, today: k === today }); }
   while (cells.length % 7) cells.push(null);
