@@ -12,33 +12,34 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f6f4fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12101f" media="(prefers-color-scheme: dark)">
+<script src="boot.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="app">
- <div id="demoBar" role="status" hidden><span>Sample data. Nothing here is saved.</span><button class="btn" id="demoExit" type="button">Exit sample</button></div>
- <section class="view" id="vrate">
+ <div id="demoBar" role="status" hidden><span data-i18n="ui.sample_data_nothing_here">Sample data. Nothing here is saved.</span><button class="btn" id="demoExit" type="button" data-i18n="ui.demoExit">Exit sample</button></div>
+ <section class="view" id="vrate" role="main">
   <div class="stage" id="st">
-   <div class="top"><button class="btn" id="back">Cancel</button><div class="dots" id="dots"><i></i><i></i><i></i></div></div>
-   <div class="q" id="q"></div>
+   <div class="top"><button class="btn" id="back" data-i18n="ui.back">Cancel</button><div class="dots" id="dots"><i></i><i></i><i></i></div></div>
+   <div class="q" id="q" aria-live="polite"></div>
    <div class="def" id="def"></div>
    <div class="numwrap">
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle id="ringc" cx="50" cy="50" r="46"/></svg>
-    <div class="num" id="num" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="10"></div>
+    <div class="num" id="num" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="10" aria-labelledby="q def"></div>
    </div>
-   <div class="ctl"><button class="btn" id="minus" aria-label="Lower rating">−</button><button class="btn" id="lock">Lock in</button><button class="btn" id="plus" aria-label="Raise rating">+</button></div>
-   <div class="hint">Drag up or down, then hold still to lock</div>
+   <div class="ctl"><button class="btn" id="minus" aria-label="Lower rating" data-i18n-attr="aria-label:a.lower_rating">−</button><button class="btn" id="lock" data-i18n="ui.lock">Lock in</button><button class="btn" id="plus" aria-label="Raise rating" data-i18n-attr="aria-label:a.raise_rating">+</button></div>
+   <div class="hint" data-i18n="ui.drag_up_or_down">Drag up or down, then hold still to lock</div>
   </div>
  </section>
- <section class="view" id="vtoday">
+ <section class="view" id="vtoday" role="main">
   <div class="stage" style="touch-action:auto;padding-top:24px">
-   <div class="q">Today isn’t rated yet</div>
+   <div class="q" data-i18n="ui.today_isn_t_rated">Today isn’t rated yet</div>
    <p class="def" id="tsum"></p>
-   <button class="btn cta" id="rateNow">Rate today</button>
-   <div class="hint">No rush. History, Trends and Data are in the bar below.</div>
+   <button class="btn cta" id="rateNow" data-i18n="ui.rateNow">Rate today</button>
+   <div class="hint" data-i18n="ui.no_rush_history_trends">No rush. History, Trends and Data are in the bar below.</div>
   </div>
  </section>
- <section class="view" id="vres">
+ <section class="view" id="vres" role="main">
   <div class="stage" id="rs" style="touch-action:auto">
    <div class="rdate" id="rdate"></div>
    <div class="moment" id="moment" hidden></div>
@@ -47,90 +48,101 @@
   <div class="gline" id="gline" hidden></div>
   <div class="goal" id="goal" hidden></div>
    <div class="trio" id="trio"></div>
-   <input id="note" maxlength="140" placeholder="One good thing about today (optional)" aria-label="Note for this day">
-   <div class="tags" id="tags" role="group" aria-label="What shaped today"></div>
+   <input id="note" maxlength="140" placeholder="One good thing about today (optional)" aria-label="Note for this day" data-i18n-attr="aria-label:a.note_for_this_day|placeholder:a.one_good_thing_about">
+   <div class="tags" id="tags" role="group" aria-label="What shaped today" data-i18n-attr="aria-label:a.what_shaped_today"></div>
    <div class="rem" id="rem"></div>
   <div class="ctx" id="ctx"></div>
    <div id="rfc"></div>
   <div class="wk7" id="rwk7"></div>
   <div id="rwk"></div>
-   <div id="bye"></div><button class="btn" id="bk" hidden>Back up your data</button>
-   <button class="btn" id="edit">Edit ratings</button>
+   <div id="bye"></div><button class="btn" id="bk" hidden data-i18n="ui.bk">Back up your data</button>
+   <button class="btn" id="edit" data-i18n="ui.edit">Edit ratings</button>
    <div id="rdel"></div>
   </div>
  </section>
- <section class="view" id="vhist">
+ <section class="view" id="vhist" role="main">
   <div class="hist">
-   <h1>History</h1>
+   <h1 data-i18n="ui.history">History</h1>
    <p class="sum" id="sum"></p>
-   <div class="seg" id="hmode" role="group" aria-label="History view"><button data-m="wk" class="on" aria-pressed="true">Weeks</button><button data-m="mo" aria-pressed="false">Month</button><button data-m="yr" aria-pressed="false">Year</button><button data-m="rc" aria-pressed="false">Recap</button><button data-m="sr" aria-pressed="false">Search</button></div>
+   <div class="seg" id="hmode" role="group" aria-label="History view" data-i18n-attr="aria-label:a.history_view"><button data-m="wk" class="on" aria-pressed="true" data-i18n="ui.weeks">Weeks</button><button data-m="mo" aria-pressed="false" data-i18n="ui.month">Month</button><button data-m="yr" aria-pressed="false" data-i18n="ui.year">Year</button><button data-m="rc" aria-pressed="false" data-i18n="ui.recap">Recap</button><button data-m="sr" aria-pressed="false" data-i18n="ui.search">Search</button></div>
    <div class="wk7" id="wk7"></div>
    <div id="wkrecap"></div>
    <div class="gw" id="gw"><div class="grid" id="grid"></div></div>
-   <div id="yrw" hidden><svg class="yr" id="yr" viewBox="0 0 640 104" role="img" aria-label="Year view. Each square is one day, coloured by score. Tap a square to open that day."></svg><div class="ylg" id="ylg"></div><p class="sum" id="yrsum"></p></div>
+   <div id="yrw" hidden><svg class="yr" id="yr" viewBox="0 0 640 104" role="img" aria-label="Year view. Each square is one day, coloured by score. Tap a square to open that day. For a keyboard or screen reader, use Weeks or Month to open a day, or the table of monthly averages below." data-i18n-attr="aria-label:a.year_view_each_square"></svg><div class="ylg" id="ylg"></div><p class="sum" id="yrsum"></p><details class="tbl" id="yrTbl"><summary data-i18n="ui.show_monthly_averages_as">Show monthly averages as a table</summary><div class="scroll" id="yrTblBody"></div></details></div>
    <div id="mow" hidden></div>
    <div id="rcw" hidden></div>
    <div id="srw" hidden></div>
-   <p class="legend" id="hleg">Colored: rated. Outline: not rated yet. Tap any day.</p>
+   <p class="legend" id="hleg" data-i18n="ui.hleg">Colored: rated. Outline: not rated yet. Tap any day.</p>
    <div class="det" id="det"></div>
   </div>
  </section>
-  <section class="view" id="vtr"><div class="pane">
-  <h1>Trends</h1>
-  <div class="seg" id="seg" role="group" aria-label="Range"><button data-r="14" class="on">2 weeks</button><button data-r="30">Month</button><button data-r="365">Year</button></div>
-  <div class="seg tg" id="trs" role="group" aria-label="Lines to show"><button data-s="s" class="on">Score</button><button data-s="m">Mood</button><button data-s="p">Productivity</button><button data-s="c">Connection</button></div>
-  <svg class="chart" id="chart" viewBox="0 0 340 210" role="img" aria-label="Score over time"></svg>
+  <section class="view" id="vtr" role="main"><div class="pane">
+  <h1 data-i18n="ui.trends">Trends</h1>
+  <div class="seg" id="seg" role="group" aria-label="Range" data-i18n-attr="aria-label:a.range"><button data-r="14" class="on" data-i18n="ui.2_weeks">2 weeks</button><button data-r="30" data-i18n="ui.month">Month</button><button data-r="365" data-i18n="ui.year">Year</button></div>
+  <div class="seg tg" id="trs" role="group" aria-label="Lines to show" data-i18n-attr="aria-label:a.lines_to_show"><button data-s="s" class="on" data-i18n="ui.score">Score</button><button data-s="m" data-i18n="ui.mood">Mood</button><button data-s="p" data-i18n="ui.productivity">Productivity</button><button data-s="c" data-i18n="ui.connection">Connection</button></div>
+  <svg class="chart" id="chart" viewBox="0 0 340 210" role="img" aria-label="Score over time" data-i18n-attr="aria-label:a.score_over_time"></svg>
   <div class="tleg" id="tleg"></div>
   <p class="sum" id="trsum"></p>
-  <p class="fine">Pick one rating or overlay several to compare them. Score always shows on its own.</p>
+  <p class="fine" data-i18n="ui.pick_one_rating_or">Pick one rating or overlay several to compare them. Score always shows on its own.</p>
+  <details class="tbl" id="trTbl"><summary data-i18n="ui.show_this_chart_as">Show this chart as a table</summary><div class="scroll" id="trTblBody"></div></details>
  </div></section>
-  <section class="view" id="vins"><div class="pane">
-  <h1>Insights</h1>
+  <section class="view" id="vins" role="main"><div class="pane">
+  <h1 data-i18n="ui.insights">Insights</h1>
   <p class="sum" id="insSub"></p>
-  <div class="seg sm" id="insTabs" role="group" aria-label="Insight layer"><button data-t="over" class="on">Overview</button><button data-t="obs">Observe</button><button data-t="dis">Discover</button><button data-t="act">Act</button></div>
-  <div class="seg sm" id="insPer" role="group" aria-label="Period"><button data-p="7" class="on">Last 7 days</button><button data-p="30">Last 30 days</button></div>
+  <div class="seg sm" id="insTabs" role="group" aria-label="Insight layer" data-i18n-attr="aria-label:a.insight_layer"><button data-t="over" class="on" data-i18n="ui.overview">Overview</button><button data-t="obs" data-i18n="ui.observe">Observe</button><button data-t="dis" data-i18n="ui.discover">Discover</button><button data-t="act" data-i18n="ui.act">Act</button></div>
+  <div class="seg sm" id="insPer" role="group" aria-label="Period" data-i18n-attr="aria-label:a.period"><button data-p="7" class="on" data-i18n="ui.last_7_days">Last 7 days</button><button data-p="30" data-i18n="ui.last_30_days">Last 30 days</button></div>
   <div id="insBody"></div>
  </div></section>
- <section class="view" id="vach"><div class="pane">
-  <h1>Achievements</h1>
+ <section class="view" id="vach" role="main"><div class="pane">
+  <h1 data-i18n="ui.achievements">Achievements</h1>
   <p class="sum" id="achSub"></p>
-  <div class="seg sm" id="achF" role="group" aria-label="Filter"><button data-f="all" class="on">All</button><button data-f="earned">Earned</button><button data-f="going">In progress</button></div>
+  <div class="seg sm" id="achF" role="group" aria-label="Filter" data-i18n-attr="aria-label:a.filter"><button data-f="all" class="on" data-i18n="ui.all">All</button><button data-f="earned" data-i18n="ui.earned">Earned</button><button data-f="going" data-i18n="ui.in_progress">In progress</button></div>
   <div id="achBody"></div>
  </div></section>
- <section class="view" id="vdata"><div class="pane">
-  <h1>Data</h1>
-  <p class="sum" id="demoNote" hidden>Sample data is showing, so export and import are switched off. Exit the sample to use them.</p>
-  <div class="card"><h2>Export</h2><p id="lastbk"></p><button class="btn" id="xcsv">Export CSV</button><button class="btn" id="xjson">Backup file</button><button class="btn" id="xcopy">Copy backup text</button></div>
-  <div class="card"><h2>Intro</h2><p>The short tour of how Day Rate works, plus sample data you can look around in without touching your own days.</p><button class="btn" id="onbAgain" type="button">Show intro</button></div>
-  <div class="card" id="lockSet"><h2>Privacy lock</h2><p id="lkStatus" aria-live="polite"></p><form id="lkForm" autocomplete="off"><label class="row2 lkrow" id="lkCurRow" hidden>Current PIN <input id="lkCur" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><label class="row2 lkrow">New PIN <input id="lkNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><label class="row2 lkrow">Repeat new PIN <input id="lkNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><button class="btn" id="lkSet" type="submit">Set PIN</button><button class="btn" id="lkOff" type="button" hidden>Turn off lock</button></form><p class="fine" id="lkMsg" role="status"></p><p class="fine">A PIN is 4 to 6 digits. This keeps casual eyes out. It does not encrypt your days, and backup and export files are not locked. If you forget the PIN you can reset the lock from the lock screen and your days are kept.</p></div>
-  <div class="card"><h2>Troubleshooting</h2><p>If something looks wrong, copy this and send it to whoever is helping you. It holds counts and error messages only, never your ratings or notes.</p><button class="btn" id="xdbg">Copy debug info</button><button class="btn" id="xdbgclr">Clear error log</button></div>
-  <div class="card"><h2>Restore</h2><p>Importing replaces everything on this device.</p><button class="btn" id="ximp">Import backup</button><button class="btn" id="xundo" hidden>Undo last import</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-  <div class="card"><h2>How scoring works</h2><p>Mood, Productivity and Connection are each scored 0 to 5 against your own history. Your highest rating ever in a category earns 5, your lowest earns 0. The three add up to a score out of 15. Past scores shift as your range grows. With one day or identical ratings, each category gets a neutral 2.5.</p></div>
-  <div class="card"><h2>How grades work</h2><p>A letter grade shows where a day sits among your own days, not against anyone else. The middle of your days is a B, the top quarter earns an A range grade, and an F is only for the lowest 3%. The overall grade ranks the day&rsquo;s score out of 15. Each category grade ranks that rating among all your ratings in the category. Grades start once you have 7 rated days and move as your record grows, like the score. Weekly and monthly grades average the days&rsquo; grades on a 4.3 point scale (A+ is 4.3, B is 3.0, D is 1.0). You can switch grades off in Settings.</p></div>
-  <div class="card"><h2>How Insights work</h2><p>Insights use only the ratings stored on this device and are calculated here, with no account or server. They describe patterns in your own history and never prove what causes what. Summaries need 7 rated days, pattern insights need 14 days with all three ratings, and findings built on fewer than 30 days are marked preliminary. Notes are only scanned for a few everyday keywords such as walk, gym or friends.</p></div>
-  <div class="card"><h2>Weekday baselines</h2><p>Once you have 8 weeks of days, with at least 6 of each weekday, &ldquo;usual&rdquo; means usual for that weekday, so a Monday is compared with other Mondays. Each weekday average is pulled toward your overall average until it rests on more days, which stops a few odd days from distorting it.</p></div>
-  <div class="card"><h2>How Achievements work</h2><p>Achievements are long-term milestones worked out from your raw 1 to 10 ratings, not the relative 0 to 15 score, so a target like &ldquo;productivity 8 or more&rdquo; never moves. Most have several levels. A level is earned on the first day you reach it, and that date is kept even if you later edit old days. Streaks count consecutive calendar days. Weekday-based ones need 6 or more of each weekday first. Backups include your earned dates.</p></div>
-  <div class="card"><h2>Research behind Insights</h2><p>Several insights are built on published studies. They describe groups of people, so Day Rate only checks whether the same pattern shows in your own ratings.</p><p>Progress and mood: Amabile and Kramer (2011). Happiness and output: Oswald, Proto and Sgroi (2015). Daily social contact: Sandstrom and Dunn (2014). Weekends: Helliwell and Wang (2014). Writing down good things: Seligman and colleagues (2005). A later replication found lasting happiness gains too, but a placebo exercise did as well.</p></div>
-  <div class="card"><h2>Daily reminder</h2><p id="nStatus" aria-live="polite"></p><label class="row2">Time <input type="time" id="rtime" value="20:00"></label><button class="btn" id="nOn" type="button">Turn on notifications</button><button class="btn" id="nTest" type="button" hidden>Send a test notification</button><label class="row2" id="nWeeklyRow" hidden><input type="checkbox" id="nWeekly"> Sunday: send my week's letter grade</label><p class="fine" id="nFine"></p><details class="calrem"><summary>Or use a calendar reminder</summary><p>A repeating calendar event that links back here. Pick a time, add it to your calendar, then tap the link in the notification to open the app.</p><button class="btn" id="rics">Add daily reminder to Calendar</button><p class="fine">Prefer Shortcuts? Make a Time of Day automation that runs Open App for Day Rate. You may need to turn off Ask Before Running.</p></details></div>
-  <div class="card" id="goalCard"><h2>Weekly grade goal</h2><p>Pick a target, such as 3 days a week at B+ or better. Progress shows on the result screen after you rate, never before, so it cannot nudge your ratings. Suggestions need 3 completed weeks with 4 or more rated days each. Needs grades switched on.</p><label class="row2">Days a week <select id="goalN"></select></label><label class="row2">Grade or better <select id="goalMin"></select></label><label class="row2"><input type="checkbox" id="goalAvg"> Also compare each week with my average week</label><div id="goalSuggest"></div><button class="btn" id="goalSet" type="button">Save goal</button><button class="btn" id="goalClear" type="button">Clear goal</button><p class="fine" id="goalMsg" role="status"></p></div>
-  <div class="card" id="ctagCard"><h2>Your tags</h2><p>Add tags of your own for what shapes your days, such as &ldquo;Reading&rdquo; or &ldquo;Deadline&rdquo;. They show up with the other tags when you rate, in Search, and Insights compares days with and without them. Up to 12.</p><div id="ctagList"></div><form class="ownrow" id="ctagForm"><input id="ctagNew" type="text" maxlength="24" placeholder="New tag name" aria-label="Name for a new tag" autocomplete="off"><button class="btn" id="ctagAdd" type="submit">Add</button></form><p class="fine" id="ctagMsg" role="status"></p></div>
-  <div class="card"><h2>Settings</h2><label class="row2">Birthday (only day and month are kept) <input type="date" id="bday" style="margin-left:auto"></label><label class="row2"><input type="checkbox" id="gron"> Letter grades</label><label class="row2"><input type="checkbox" id="hapt"> Haptics (may not work on every iPhone)</label><label class="row2"><input type="checkbox" id="snd"> Sound effects (silent switch mutes them on iPhone)</label><button class="btn" id="celTest" style="color:var(--fg)">Preview celebration</button><p id="stor"></p></div>
+ <section class="view" id="vdata" role="main"><div class="pane">
+  <h1 data-i18n="ui.data">Data</h1>
+  <p class="sum" id="demoNote" hidden data-i18n="ui.demoNote">Sample data is showing, so export and import are switched off. Exit the sample to use them.</p>
+  <div class="card" id="setCard"><h2 data-i18n="ui.settings">Settings</h2>
+   <label class="row2"><span data-i18n="ui.language">Language</span> <select id="setLang"></select></label>
+   <label class="row2"><span data-i18n="ui.theme">Theme</span> <select id="setTheme"></select></label>
+   <label class="row2"><span data-i18n="ui.text_size">Text size</span> <select id="setText"></select></label>
+   <label class="row2"><span data-i18n="ui.accent_colour">Accent colour</span> <select id="setAccent"></select></label><div class="swatch" id="setSwatch" aria-hidden="true"></div>
+   <label class="row2"><span data-i18n="ui.week_starts_on">Week starts on</span> <select id="setWeek"></select></label>
+   <label class="row2"><span data-i18n="ui.day_changes_at">Day changes at</span> <select id="setRoll"></select></label>
+   <p class="fine" id="setNote" aria-live="polite"></p>
+   <p class="fine" data-i18n="ui.the_accent_colour_sets">The accent colour sets the colours scores use in results, History and Trends. Week start changes History, the week strip, Month view and the weekly grade goal; achievements and the Sunday notification keep Monday to Sunday weeks.</p>
+   <label class="row2"><span data-i18n="ui.birthday_only_day_and">Birthday (only day and month are kept)</span> <input type="date" id="bday" style="margin-left:auto"></label><label class="row2"><input type="checkbox" id="gron"> <span data-i18n="ui.letter_grades">Letter grades</span></label><label class="row2"><input type="checkbox" id="hapt"> <span data-i18n="ui.haptics_may_not_work">Haptics (may not work on every iPhone)</span></label><label class="row2"><input type="checkbox" id="snd"> <span data-i18n="ui.sound_effects_silent_switch">Sound effects (silent switch mutes them on iPhone)</span></label><button class="btn" id="celTest" style="color:var(--fg)" data-i18n="ui.celTest">Preview celebration</button><p id="stor"></p></div>
+  <div class="card"><h2 data-i18n="ui.export">Export</h2><p id="lastbk"></p><button class="btn" id="xcsv" data-i18n="ui.xcsv">Export CSV</button><button class="btn" id="xjson" data-i18n="ui.xjson">Backup file</button><button class="btn" id="xcopy" data-i18n="ui.xcopy">Copy backup text</button></div>
+  <div class="card"><h2 data-i18n="ui.import_from_csv">Import from CSV</h2><p data-i18n="ui.bring_in_days_from">Bring in days from a spreadsheet or another app. You pick which column is which and see a preview before anything changes. Days you already have are kept unless you choose otherwise, and the import can be undone.</p><button class="btn" id="csvOpen" type="button" data-i18n="ui.csvOpen">Choose CSV file</button><input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" hidden></div>
+  <div class="card"><h2 data-i18n="ui.intro">Intro</h2><p data-i18n="ui.the_short_tour_of">The short tour of how Day Rate works, plus sample data you can look around in without touching your own days.</p><button class="btn" id="onbAgain" type="button" data-i18n="ui.onbAgain">Show intro</button></div>
+  <div class="card" id="lockSet"><h2 data-i18n="ui.privacy_lock">Privacy lock</h2><p id="lkStatus" aria-live="polite"></p><form id="lkForm" autocomplete="off"><label class="row2 lkrow" id="lkCurRow" hidden><span data-i18n="ui.current_pin">Current PIN</span> <input id="lkCur" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><label class="row2 lkrow"><span data-i18n="ui.new_pin">New PIN</span> <input id="lkNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><label class="row2 lkrow"><span data-i18n="ui.repeat_new_pin">Repeat new PIN</span> <input id="lkNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><button class="btn" id="lkSet" type="submit" data-i18n="ui.lkSet">Set PIN</button><button class="btn" id="lkOff" type="button" hidden data-i18n="ui.lkOff">Turn off lock</button></form><p class="fine" id="lkMsg" role="status"></p><p class="fine" data-i18n="ui.a_pin_is_4">A PIN is 4 to 6 digits. This keeps casual eyes out. It does not encrypt your days, and backup and export files are not locked. If you forget the PIN you can reset the lock from the lock screen and your days are kept.</p></div>
+  <div class="card"><h2 data-i18n="ui.troubleshooting">Troubleshooting</h2><p data-i18n="ui.if_something_looks_wrong">If something looks wrong, copy this and send it to whoever is helping you. It holds counts and error messages only, never your ratings or notes.</p><button class="btn" id="xdbg" data-i18n="ui.xdbg">Copy debug info</button><button class="btn" id="xdbgclr" data-i18n="ui.xdbgclr">Clear error log</button></div>
+  <div class="card"><h2 data-i18n="ui.restore">Restore</h2><p data-i18n="ui.importing_replaces_everything_on">Importing replaces everything on this device.</p><button class="btn" id="ximp" data-i18n="ui.ximp">Import backup</button><button class="btn" id="xundo" hidden data-i18n="ui.xundo">Undo last import</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div class="card"><h2 data-i18n="ui.how_scoring_works">How scoring works</h2><p data-i18n="ui.mood_productivity_and_connection">Mood, Productivity and Connection are each scored 0 to 5 against your own history. Your highest rating ever in a category earns 5, your lowest earns 0. The three add up to a score out of 15. Past scores shift as your range grows. With one day or identical ratings, each category gets a neutral 2.5.</p></div>
+  <div class="card"><h2 data-i18n="ui.how_grades_work">How grades work</h2><p data-i18n="ui.a_letter_grade_shows">A letter grade shows where a day sits among your own days, not against anyone else. The middle of your days is a B, the top quarter earns an A range grade, and an F is only for the lowest 3%. The overall grade ranks the day&rsquo;s score out of 15. Each category grade ranks that rating among all your ratings in the category. Grades start once you have 7 rated days and move as your record grows, like the score. Weekly and monthly grades average the days&rsquo; grades on a 4.3 point scale (A+ is 4.3, B is 3.0, D is 1.0). You can switch grades off in Settings.</p></div>
+  <div class="card"><h2 data-i18n="ui.how_insights_work">How Insights work</h2><p data-i18n="ui.insights_use_only_the">Insights use only the ratings stored on this device and are calculated here, with no account or server. They describe patterns in your own history and never prove what causes what. Summaries need 7 rated days, pattern insights need 14 days with all three ratings, and each pattern carries a confidence label (low, medium or high) that takes the weakest of three things: how many days it rests on, how big the smaller group is, and how clear the gap is against ordinary day-to-day wobble. It is a rough guide, not a probability, and descriptive patterns never rate above medium. Patterns that need more data wait under Ask me later, with how far along you are, and there is nothing to do for them. Findings built on fewer than 30 days are marked low confidence or preliminary. Notes are only scanned for a few everyday keywords such as walk, gym or friends.</p></div>
+  <div class="card"><h2 data-i18n="ui.weekday_baselines">Weekday baselines</h2><p data-i18n="ui.once_you_have_8">Once you have 8 weeks of days, with at least 6 of each weekday, &ldquo;usual&rdquo; means usual for that weekday, so a Monday is compared with other Mondays. Each weekday average is pulled toward your overall average until it rests on more days, which stops a few odd days from distorting it.</p></div>
+  <div class="card"><h2 data-i18n="ui.how_achievements_work">How Achievements work</h2><p data-i18n="ui.achievements_are_long_term">Achievements are long-term milestones worked out from your raw 1 to 10 ratings, not the relative 0 to 15 score, so a target like &ldquo;productivity 8 or more&rdquo; never moves. Most have several levels. A level is earned on the first day you reach it, and that date is kept even if you later edit old days. Tap Details on any achievement to see how it is counted and how far along you are, and Next up lists the levels you are closest to. There are no deadlines and nothing can be lost. Each earned level can be saved as an image that shows only its name and date. Streaks count consecutive calendar days. Weekday-based ones need 6 or more of each weekday first. Backups include your earned dates.</p></div>
+  <div class="card"><h2 data-i18n="ui.research_behind_insights">Research behind Insights</h2><p data-i18n="ui.several_insights_are_built">Several insights are built on published studies. They describe groups of people, so Day Rate only checks whether the same pattern shows in your own ratings.</p><p data-i18n="ui.progress_and_mood_amabile">Progress and mood: Amabile and Kramer (2011). Happiness and output: Oswald, Proto and Sgroi (2015). Daily social contact: Sandstrom and Dunn (2014). Weekends: Helliwell and Wang (2014). Writing down good things: Seligman and colleagues (2005). A later replication found lasting happiness gains too, but a placebo exercise did as well.</p></div>
+  <div class="card"><h2 data-i18n="ui.daily_reminder">Daily reminder</h2><p id="nStatus" aria-live="polite"></p><label class="row2"><span data-i18n="ui.time">Time</span> <input type="time" id="rtime" value="20:00"></label><button class="btn" id="nOn" type="button" data-i18n="ui.nOn">Turn on notifications</button><button class="btn" id="nTest" type="button" hidden data-i18n="ui.nTest">Send a test notification</button><label class="row2" id="nWeeklyRow" hidden><input type="checkbox" id="nWeekly"> <span data-i18n="ui.sunday_send_my_week">Sunday: send my week's letter grade</span></label><p class="fine" id="nFine"></p><details class="calrem"><summary data-i18n="ui.or_use_a_calendar">Or use a calendar reminder</summary><p data-i18n="ui.a_repeating_calendar_event">A repeating calendar event that links back here. Pick a time, add it to your calendar, then tap the link in the notification to open the app.</p><button class="btn" id="rics" data-i18n="ui.rics">Add daily reminder to Calendar</button><p class="fine" data-i18n="ui.prefer_shortcuts_make_a">Prefer Shortcuts? Make a Time of Day automation that runs Open App for Day Rate. You may need to turn off Ask Before Running.</p></details></div>
+  <div class="card" id="goalCard"><h2 data-i18n="ui.weekly_grade_goal">Weekly grade goal</h2><p data-i18n="ui.pick_a_target_such">Pick a target, such as 3 days a week at B+ or better. Progress shows on the result screen after you rate, never before, so it cannot nudge your ratings. Suggestions need 3 completed weeks with 4 or more rated days each. Needs grades switched on.</p><label class="row2"><span data-i18n="ui.days_a_week">Days a week</span> <select id="goalN"></select></label><label class="row2"><span data-i18n="ui.grade_or_better">Grade or better</span> <select id="goalMin"></select></label><label class="row2"><input type="checkbox" id="goalAvg"> <span data-i18n="ui.also_compare_each_week">Also compare each week with my average week</span></label><div id="goalSuggest"></div><button class="btn" id="goalSet" type="button" data-i18n="ui.goalSet">Save goal</button><button class="btn" id="goalClear" type="button" data-i18n="ui.goalClear">Clear goal</button><p class="fine" id="goalMsg" role="status"></p></div>
+  <div class="card" id="ctagCard"><h2 data-i18n="ui.your_tags">Your tags</h2><p data-i18n="ui.add_tags_of_your">Add tags of your own for what shapes your days, such as &ldquo;Reading&rdquo; or &ldquo;Deadline&rdquo;. They show up with the other tags when you rate, in Search, and Insights compares days with and without them. Up to 12.</p><div id="ctagList"></div><form class="ownrow" id="ctagForm"><input id="ctagNew" type="text" maxlength="24" placeholder="New tag name" aria-label="Name for a new tag" autocomplete="off" data-i18n-attr="aria-label:a.name_for_a_new|placeholder:a.new_tag_name"><button class="btn" id="ctagAdd" type="submit" data-i18n="ui.ctagAdd">Add</button></form><p class="fine" id="ctagMsg" role="status"></p></div>
   <p class="sum" id="ver"></p>
  </div></section>
- <div class="banner" id="upd" hidden><span>Update ready.</span><button class="btn" id="updbtn">Tap to update</button></div>
- <nav id="nav" aria-label="Main">
-  <button id="nt" class="on" aria-label="Today" title="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
-  <button id="nh" aria-label="History" title="History"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01"/></svg></button>
-  <button id="ntr" aria-label="Trends" title="Trends"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.5 3 3L20 7.5"/><path d="M16 7.5h4v4"/></svg></button>
-  <button id="ni" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6.5 6.5 0 0 0-3.6 11.9c.6.5 1 1.2 1 2V18h5.2v-1.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 3z"/></svg></button>
-  <button id="na" aria-label="Achievements" title="Achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3.5h9v6a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3v1.5a3.5 3.5 0 0 0 3.5 3.5M16.5 5.5h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5"/></svg><i class="pip" id="achPip" hidden></i></button>
-  <button id="nd" aria-label="Data" title="Data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></button>
+ <div class="banner" id="upd" role="status" hidden><span data-i18n="ui.update_ready">Update ready.</span><button class="btn" id="updbtn" data-i18n="ui.updbtn">Tap to update</button></div>
+ <nav id="nav" aria-label="Main" data-i18n-attr="aria-label:a.main">
+  <button id="nt" class="on" aria-label="Today" title="Today" data-i18n-attr="aria-label:a.today|title:a.today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+  <button id="nh" aria-label="History" title="History" data-i18n-attr="aria-label:a.history|title:a.history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01"/></svg></button>
+  <button id="ntr" aria-label="Trends" title="Trends" data-i18n-attr="aria-label:a.trends|title:a.trends"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.5 3 3L20 7.5"/><path d="M16 7.5h4v4"/></svg></button>
+  <button id="ni" aria-label="Insights" title="Insights" data-i18n-attr="aria-label:a.insights|title:a.insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6.5 6.5 0 0 0-3.6 11.9c.6.5 1 1.2 1 2V18h5.2v-1.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 3z"/></svg></button>
+  <button id="na" aria-label="Achievements" title="Achievements" data-i18n-attr="aria-label:a.achievements|title:a.achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3.5h9v6a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3v1.5a3.5 3.5 0 0 0 3.5 3.5M16.5 5.5h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5"/></svg><i class="pip" id="achPip" hidden></i></button>
+  <button id="nd" aria-label="Data" title="Data" data-i18n-attr="aria-label:a.data|title:a.data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></button>
  </nav>
  <div id="tabtip" aria-hidden="true"></div>
  <div id="onb" role="dialog" aria-modal="true" aria-labelledby="onbT" hidden>
-  <div class="onbtop"><span id="onbStep"></span><button class="btn" id="onbSkip" type="button">Skip</button></div>
+  <div class="onbtop"><span id="onbStep"></span><button class="btn" id="onbSkip" type="button" data-i18n="ui.onbSkip">Skip</button></div>
   <div class="onbbody" id="onbBody"></div>
-  <div class="onbfoot"><div class="onbdots" id="onbDots" aria-hidden="true"></div><div class="onbbtns"><button class="btn" id="onbBack" type="button">Back</button><button class="btn cta" id="onbNext" type="button">Next</button></div></div>
+  <div class="onbfoot"><div class="onbdots" id="onbDots" aria-hidden="true"></div><div class="onbbtns"><button class="btn" id="onbBack" type="button" data-i18n="ui.onbBack">Back</button><button class="btn cta" id="onbNext" type="button" data-i18n="ui.onbNext">Next</button></div></div>
  </div>
  <div id="cele" role="dialog" aria-modal="true" aria-labelledby="celT" hidden>
   <canvas id="celCv" aria-hidden="true"></canvas>
@@ -140,21 +152,31 @@
    <h2 id="celT"></h2>
    <p id="celD"></p>
    <p class="celM" id="celM"></p>
-   <button class="btn cta" id="celOk">Nice!</button>
+   <button class="btn cta" id="celOk" data-i18n="ui.celOk">Nice!</button>
+   <button class="btn" id="celShare" type="button" data-i18n="ui.celShare">Save as image</button>
   </div>
  </div>
 </div>
+<div id="achd" role="dialog" aria-modal="true" aria-labelledby="achdT" hidden>
+ <div class="onbtop"><span id="achdG"></span><button class="btn" id="achdX" type="button" data-i18n="ui.achdX">Close</button></div>
+ <div class="onbbody"><h2 id="achdT" tabindex="-1"></h2><div id="achdBody"></div></div>
+</div>
+<div id="csvimp" role="dialog" aria-modal="true" aria-labelledby="csvT" hidden>
+ <div class="onbtop"><span id="csvStep" data-i18n="ui.csvStep">Import from CSV</span><button class="btn" id="csvX" type="button" data-i18n="ui.csvX">Close</button></div>
+ <div class="onbbody"><h2 id="csvT" tabindex="-1" data-i18n="ui.csvT">Check your file</h2><div id="csvBody"></div></div>
+ <div class="onbfoot"><span></span><div class="onbbtns"><button class="btn" id="csvCancel" type="button" data-i18n="ui.csvCancel">Cancel</button><button class="btn cta" id="csvGo" type="button" data-i18n="ui.csvGo">Import</button></div></div>
+</div>
 <div id="pgate" role="dialog" aria-modal="true" aria-labelledby="lockT" hidden>
- <div class="lockbrand" id="lockBrand" aria-hidden="true">Day Rate</div>
+ <div class="lockbrand" id="lockBrand" aria-hidden="true" data-i18n="ui.lockBrand">Day Rate</div>
  <div class="lockcard">
-  <h2 id="lockT">Day Rate is locked</h2>
-  <form id="lockForm" autocomplete="off"><input id="lockPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN"><button class="btn cta" id="lockGo" type="submit">Unlock</button></form>
+  <h2 id="lockT" data-i18n="ui.lockT">Day Rate is locked</h2>
+  <form id="lockForm" autocomplete="off"><input id="lockPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN" data-i18n-attr="aria-label:a.pin"><button class="btn cta" id="lockGo" type="submit" data-i18n="ui.lockGo">Unlock</button></form>
   <p id="lockMsg" role="status" aria-live="polite"></p>
-  <button class="btn" id="lockForgot" type="button">Forgot PIN?</button>
-  <div id="lockAsk" hidden><p>Reset the lock? Your days are not deleted. The PIN is removed, so anyone holding this phone could open the app. You can set a new PIN in Data.</p><button class="btn" id="lockKeep" type="button">Keep the lock</button><button class="btn" id="lockReset" type="button">Yes, reset the lock</button></div>
+  <button class="btn" id="lockForgot" type="button" data-i18n="ui.lockForgot">Forgot PIN?</button>
+  <div id="lockAsk" hidden><p data-i18n="ui.reset_the_lock_your">Reset the lock? Your days are not deleted. The PIN is removed, so anyone holding this phone could open the app. You can set a new PIN in Data.</p><button class="btn" id="lockKeep" type="button" data-i18n="ui.lockKeep">Keep the lock</button><button class="btn" id="lockReset" type="button" data-i18n="ui.lockReset">Yes, reset the lock</button></div>
  </div>
 </div>
-<label id="hap" style="position:absolute;opacity:0;pointer-events:none;left:-99px"><input type="checkbox" switch></label>
+<label id="hap" aria-hidden="true" style="position:absolute;opacity:0;pointer-events:none;left:-99px"><input type="checkbox" switch tabindex="-1"></label>
 <script src="grades.js"></script>
 <script src="insights.js"></script>
 <script src="achievements.js"></script>
